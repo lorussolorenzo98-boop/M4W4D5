@@ -1,0 +1,75 @@
+.nav-link {
+    color: white;
+}
+
+.luxury-card {
+    border-radius: 18px;
+    background: #0b0b0f;
+    color: #f2f2f2;
+}
+
+.luxury-media {
+    background: radial-gradient(circle at 30% 20%, #2a2a2f, #0b0b0f);
+}
+
+.luxury-img {
+    filter: contrast(1.05) saturate(1.05);
+}
+
+.luxury-badge {
+    background: linear-gradient(90deg, #caa85c, #f2de9b);
+    color: #1b1b1b;
+}
+
+.luxury-brand {
+    letter-spacing: .14em;
+    font-size: .78rem;
+    opacity: .85;
+}
+
+.luxury-title {
+    letter-spacing: .02em;
+}
+
+.luxury-desc {
+    line-height: 1.7;
+}
+
+.luxury-chip {
+    border: 1px solid rgba(255, 255, 255, .14);
+    padding: .35rem .6rem;
+    border-radius: 999px;
+    font-size: .8rem;
+    color: rgba(255, 255, 255, .85);
+}
+
+.luxury-price {
+    color: #f2de9b;
+}
+
+.luxury-btn {
+    border-radius: 999px;
+}
+
+.luxury-btn-outline {
+    border-radius: 999px;
+}
+
+.accordion-button {
+    background: transparent;
+    color: #f2f2f2;
+}
+
+.accordion-button:not(.collapsed) {
+    background: transparent;
+    color: #f2de9b;
+}
+
+.accordion-item {
+    background: transparent;
+    border-color: rgba(255, 255, 255, .10);
+}
+
+.luxury-sku {
+    opacity: .75;
+}
