@@ -8,7 +8,7 @@
     <link rel="icon" href="assets/favicon2.png" type="image/png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="ecommerce.css">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"
         defer></script>
@@ -17,12 +17,13 @@
 
 <body>
     <header>
-        <nav class="navbar navbar-expand-lg bg-body-tertiary" style="background-color: black !important;">
+        <nav class="navbar navbar-expand-lg bg-black" data-bs-theme="dark">
             <div class="container-fluid">
-
-                <a class="navbar-brand" href="#">
-                    <img src="assets/logo.png" alt="logo Brand" width="200" height="70">
-                </a>
+                <div class="logo">
+                    <a class="navbar-brand" href="#">
+                        <img src="assets/logofinal.png" alt="logo Brand" width="200" height="70">
+                    </a>
+                </div>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                     data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
                     aria-expanded="false" aria-label="Toggle navigation">
@@ -31,7 +32,7 @@
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         <li class="nav-item">
-                            <a class="nav-link" aria-current="page" href="#">Home</a>
+                            <a class="nav-link" aria-current="page" href="ecommerce.html">Home</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="#">Discover</a>
@@ -54,22 +55,28 @@
                             <a class="nav-link">About</a>
                         </li>
                     </ul>
-                    <form class="d-flex" role="search">
-                        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
-                        <button class="btn btn-outline-success" type="submit">Search</button>
-                    </form>
-                    <a href="backoffice.html" class='btn btn-outline-success'>Back Office</a>
-                    <div id="cart">
-                        <button>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                    <div class="d-flex gap-2">
+                        <form class="d-flex" role="search">
+                            <input id="inputSearch" class="form-control me-2" type="search" placeholder="Search"
+                                aria-label="Search" />
+                            <button id="searchBtn" class="btn btn-outline-warning" type="submit">Cerca</button>
+                        </form>
+                        <a href="backoffice.html" class='btn btn-warning'>Back Office</a>
+                    </div>
+                    <div id="cart" class="ms-2">
+                        <button id="cartBtn" type="button" class="btn btn-outline-warning position-relative"
+                            data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
                                 class="bi bi-cart" viewBox="0 0 16 16">
                                 <path
                                     d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2" />
-                            </svg> <span id="cartCount">0</span>
+                            </svg>
+
+                            <span id="cartCount"
+                                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                0
+                            </span>
                         </button>
-                        <div id="cartItems">
-                            <button id="emptyCart">Svuota il Carrello</button>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -77,12 +84,48 @@
 
     </header>
     <main>
-        <h2>Scopri i profumi del momento</h2>
-        <div class="container">
-            <div class="row row-cols-4" id="appendDivCard"></div>
+        <div class="container py-4">
+            <div class="page-title">
+                <h1 class="page-title__heading">Scopri i profumi del momento</h1>
+                <p class="page-title__sub">Selezione luxury: icone, novità e bestseller.</p>
+            </div>
+            <div id="loading" class="text-center my-5 d-none">
+                <div class="spinner-border text-warning" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <div class="mt-2 small text-secondary">Caricamento prodotti...</div>
+            </div>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4" id="appendDivCard"></div>
         </div>
     </main>
-    <footer>sono il footer</footer>
+    <footer class="site-footer mt-5">
+        <div class="container py-4 d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+            <div class="small">
+                © <span id="year"></span> Maison Élixir — All rights reserved.
+            </div>
+
+            <div class="d-flex gap-3 small">
+                <a href="#" class="footer-link">Privacy</a>
+                <a href="#" class="footer-link">Terms</a>
+                <a href="#" class="footer-link">Contact</a>
+            </div>
+        </div>
+    </footer>
+    <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="cartOffcanvas"
+        aria-labelledby="cartOffcanvasLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="cartOffcanvasLabel">Carrello</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                aria-label="Close"></button>
+        </div>
+
+        <div class="offcanvas-body d-flex flex-column">
+            <div id="cartItems" class="d-flex flex-column gap-2"></div>
+            <button id="emptyCart" type="button" class="btn btn-outline-warning w-100 mt-3">
+                Svuota il Carrello
+            </button>
+        </div>
+    </div>
 </body>
 
 </html>

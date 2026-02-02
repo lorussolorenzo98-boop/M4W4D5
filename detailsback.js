@@ -9,7 +9,7 @@ const descriptionInput = document.getElementById('description');
 const brandInput = document.getElementById('brand');
 const imageUrlInput = document.getElementById('imageUrl');
 const priceInput = document.getElementById('price');
-
+const loading = document.getElementById('loading');
 const successAlert = document.getElementById('successAlert');
 const errorAlert = document.getElementById('errorAlert');
 
@@ -19,6 +19,7 @@ const token = "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTc3YjIzO
 //creare una funzione che carica il prodotto da visualizzare/modificare
 
 async function loadProduct() {
+    loading.classList.remove('d-none');
     try {
         if (!productId) throw new Error(`E' stato riscontrato un errore nel caricamento del prodotto. Riprovare. `);
         const response = await fetch(`https://striveschool-api.herokuapp.com/api/product/${productId}`, {
@@ -37,6 +38,9 @@ async function loadProduct() {
         console.log(err);
         errorAlert.classList.remove('d-none');
         errorAlert.innerText = 'Errore: impossibile caricare il prodotto.';
+    }
+    finally {
+        loading.classList.add('d-none');
     }
 }
 loadProduct();

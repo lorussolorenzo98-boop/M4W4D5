@@ -9,10 +9,9 @@ const tbody = document.getElementById('tbody');
 const successAlert = document.getElementById('successAlert');
 const productForm = document.getElementById('productForm');
 let productIdToDelete = null;
-
+const loading = document.getElementById('loadingTable');
 const deleteModalEl = document.getElementById('deleteModal');
 const deleteModal = new bootstrap.Modal(deleteModalEl);
-
 const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
 const deleteProductNameEl = document.getElementById('deleteProductName');
 
@@ -58,6 +57,7 @@ addBtnInput.addEventListener('click', async (event) => {
 //creare una funzione che fa la fecth dei prodotti
 
 function getProducts() {
+    loading.classList.remove('d-none');
     fetch('https://striveschool-api.herokuapp.com/api/product/', {
         headers: {
             "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTc3YjIzODVkMGUyYzAwMTUzYmJjNGIiLCJpYXQiOjE3Njk0NTIwODgsImV4cCI6MTc3MDY2MTY4OH0.jlpt6PIef1BwNmH9a4RVUfoti5c1KZ820lhF21oShhg",
@@ -66,6 +66,9 @@ function getProducts() {
         .then((response) => response.json())
         .then((data) => arrayProducts(data))
         .catch((err) => console.log(err))
+        .finally(() => {
+            loading.classList.add('d-none');
+        });
 }
 
 getProducts();
@@ -102,15 +105,15 @@ function rowProducts({ _id, name, description, brand, imageUrl, price }) {
     const editLink = document.createElement('a');
     editLink.innerText = 'Modifica';
     editLink.href = `detailsBack.html?id=${_id}`;
-    editLink.classList.add = ('btn', 'btn-sm', 'btn-warning', 'me-2');
+    editLink.classList.add('btn', 'btn-sm', 'btn-warning', 'me-2');
     const deleteBtn = document.createElement('button');
     deleteBtn.innerText = 'Elimina';
     deleteBtn.type = 'button';
-    deleteBtn.classList.add = ('btn', 'btn-sm', 'btn-danger');
+    deleteBtn.classList.add('btn', 'btn-sm', 'btn-danger');
     deleteBtn.addEventListener('click', () => {
-        productIdToDelete = _id;              
-        deleteProductNameEl.innerText = name; 
-        deleteModal.show();                 
+        productIdToDelete = _id;
+        deleteProductNameEl.innerText = name;
+        deleteModal.show();
     });
     tdAction.appendChild(editLink);
     tdAction.appendChild(deleteBtn);
@@ -129,27 +132,27 @@ function rowProducts({ _id, name, description, brand, imageUrl, price }) {
 //PER IL DELETE
 //ogni riga della tabella ha anche un pulsante per cancellare quel prodotto (fetch con verbo delete)
 confirmDeleteBtn.addEventListener('click', async () => {
-  if (!productIdToDelete) return;
+    if (!productIdToDelete) return;
 
-  await deleteProduct(productIdToDelete); // la tua funzione DELETE
-  productIdToDelete = null;
+    await deleteProduct(productIdToDelete); // la tua funzione DELETE
+    productIdToDelete = null;
 
-  deleteModal.hide();
+    deleteModal.hide();
 });
 async function deleteProduct(id) {
-  const response = await fetch(`https://striveschool-api.herokuapp.com/api/product/${id}`, {
-    method: 'DELETE',
-    headers: {
-      "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTc3YjIzODVkMGUyYzAwMTUzYmJjNGIiLCJpYXQiOjE3Njk0NTIwODgsImV4cCI6MTc3MDY2MTY4OH0.jlpt6PIef1BwNmH9a4RVUfoti5c1KZ820lhF21oShhg",
-      "Content-Type": "application/json"
-    }
-  });
+    const response = await fetch(`https://striveschool-api.herokuapp.com/api/product/${id}`, {
+        method: 'DELETE',
+        headers: {
+            "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTc3YjIzODVkMGUyYzAwMTUzYmJjNGIiLCJpYXQiOjE3Njk0NTIwODgsImV4cCI6MTc3MDY2MTY4OH0.jlpt6PIef1BwNmH9a4RVUfoti5c1KZ820lhF21oShhg",
+            "Content-Type": "application/json"
+        }
+    });
 
-  if (response.ok) {
-    getProducts();
-  } else {
-    console.log('Delete failed');
-  }
+    if (response.ok) {
+        getProducts();
+    } else {
+        console.log('Delete failed');
+    }
 }
 
 
